@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4B8F8E31-7A2E-4F3B-9C9C-9D8F8D8B2A11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "kunsvideo.Core", "src\kunsvideo.Core\kunsvideo.Core.csproj", "{0D6E350B-A639-4C46-B832-1DAF449AC1BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "kunsvideo.App", "src\kunsvideo.App\kunsvideo.App.csproj", "{AEA3490B-4044-4F3A-8D8E-0A59A95709F6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "kunsvideo.Tests", "tests\kunsvideo.Tests\kunsvideo.Tests.csproj", "{B4FE3804-1D1C-4E0A-85BC-14250EA89BEC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0D6E350B-A639-4C46-B832-1DAF449AC1BE}.Debug|x64.ActiveCfg = Debug|x64
+		{0D6E350B-A639-4C46-B832-1DAF449AC1BE}.Debug|x64.Build.0 = Debug|x64
+		{0D6E350B-A639-4C46-B832-1DAF449AC1BE}.Release|x64.ActiveCfg = Release|x64
+		{0D6E350B-A639-4C46-B832-1DAF449AC1BE}.Release|x64.Build.0 = Release|x64
+		{AEA3490B-4044-4F3A-8D8E-0A59A95709F6}.Debug|x64.ActiveCfg = Debug|x64
+		{AEA3490B-4044-4F3A-8D8E-0A59A95709F6}.Debug|x64.Build.0 = Debug|x64
+		{AEA3490B-4044-4F3A-8D8E-0A59A95709F6}.Release|x64.ActiveCfg = Release|x64
+		{AEA3490B-4044-4F3A-8D8E-0A59A95709F6}.Release|x64.Build.0 = Release|x64
+		{B4FE3804-1D1C-4E0A-85BC-14250EA89BEC}.Debug|x64.ActiveCfg = Debug|x64
+		{B4FE3804-1D1C-4E0A-85BC-14250EA89BEC}.Debug|x64.Build.0 = Debug|x64
+		{B4FE3804-1D1C-4E0A-85BC-14250EA89BEC}.Release|x64.ActiveCfg = Release|x64
+		{B4FE3804-1D1C-4E0A-85BC-14250EA89BEC}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{0D6E350B-A639-4C46-B832-1DAF449AC1BE} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{AEA3490B-4044-4F3A-8D8E-0A59A95709F6} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{B4FE3804-1D1C-4E0A-85BC-14250EA89BEC} = {4B8F8E31-7A2E-4F3B-9C9C-9D8F8D8B2A11}
+	EndGlobalSection
+EndGlobal

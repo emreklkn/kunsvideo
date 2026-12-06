@@ -1,0 +1,648 @@
+<Window x:Class="kunsvideo.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:tb="http://www.hardcodet.net/taskbar"
+        xmlns:models="clr-namespace:kunsvideo.Core.Models;assembly=kunsvideo.Core"
+        mc:Ignorable="d"
+        Title="kunsvideo"
+        Width="680"
+        Height="820"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBgBrush}"
+        Foreground="{DynamicResource PrimaryTextBrush}"
+        StateChanged="Window_StateChanged"
+        Closing="Window_Closing">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBgBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="16,9" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#2563EB" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#64748B" />
+                    <Setter Property="Opacity" Value="0.65" />
+                    <Setter Property="Cursor" Value="Arrow" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="11,5" />
+            <Setter Property="Background" Value="{DynamicResource SecondaryBtnBgBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBtnBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5" />
+                    <Setter Property="Cursor" Value="Arrow" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+            <Setter Property="Background" Value="#DC2626" />
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#64748B" />
+                    <Setter Property="Opacity" Value="0.65" />
+                    <Setter Property="Cursor" Value="Arrow" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <tb:TaskbarIcon x:Name="TrayIcon"
+                        ToolTipText="kunsvideo"
+                        TrayMouseDoubleClick="TrayIcon_DoubleClick">
+            <tb:TaskbarIcon.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="{DynamicResource Str_TrayShow}" Click="TrayShow_Click" />
+                    <Separator />
+                    <MenuItem Header="{DynamicResource Str_TrayStartStop}" Command="{Binding ToggleStartStopCommand}" />
+                    <MenuItem Header="{DynamicResource Str_TrayPauseResume}" Command="{Binding PauseResumeRecordingCommand}" />
+                    <Separator />
+                    <MenuItem Header="{DynamicResource Str_TrayExit}" Click="TrayExit_Click" />
+                </ContextMenu>
+            </tb:TaskbarIcon.ContextMenu>
+        </tb:TaskbarIcon>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid Margin="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                    <StackPanel DockPanel.Dock="Left">
+                        <TextBlock Text="kunsvideo" FontSize="22" FontWeight="Bold" />
+                        <TextBlock Text="{DynamicResource Str_Subtitle}" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" />
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding ElapsedTimeText}"
+                                   FontFamily="Consolas"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,12,0" />
+
+                        <Border VerticalAlignment="Center"
+                                CornerRadius="12"
+                                Padding="12,5">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="{DynamicResource StatusIdleBgBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding State}" Value="{x:Static models:RecordingState.Recording}">
+                                            <Setter Property="Background" Value="#FEE2E2" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding State}" Value="{x:Static models:RecordingState.Paused}">
+                                            <Setter Property="Background" Value="#FEF3C7" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding State}" Value="{x:Static models:RecordingState.Finishing}">
+                                            <Setter Property="Background" Value="#DBEAFE" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock Text="{Binding StatusText}" FontWeight="SemiBold" FontSize="12">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{DynamicResource StatusIdleFgBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding State}" Value="{x:Static models:RecordingState.Recording}">
+                                                <Setter Property="Foreground" Value="#B91C1C" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding State}" Value="{x:Static models:RecordingState.Paused}">
+                                                <Setter Property="Foreground" Value="#B45309" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding State}" Value="{x:Static models:RecordingState.Finishing}">
+                                                <Setter Property="Foreground" Value="#1D4ED8" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Border>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Capture Source -->
+                <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock Text="{DynamicResource Str_CaptureSource}" Style="{StaticResource SectionTitleStyle}" Margin="0" VerticalAlignment="Center" />
+                            <Button DockPanel.Dock="Right"
+                                    Content="{DynamicResource Str_RefreshSources}"
+                                    Command="{Binding RefreshSourcesCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    HorizontalAlignment="Right" />
+                        </DockPanel>
+
+                        <StackPanel Orientation="Horizontal" IsEnabled="{Binding CanEditSettings}" Margin="0,0,0,8">
+                            <RadioButton Content="{DynamicResource Str_Monitor}" IsChecked="{Binding IsMonitorSource}" GroupName="SourceType" Margin="0,0,18,0" />
+                            <RadioButton Content="{DynamicResource Str_SingleWindow}" IsChecked="{Binding IsWindowSource}" GroupName="SourceType" Margin="0,0,18,0" />
+                            <RadioButton Content="{DynamicResource Str_Region}" IsChecked="{Binding IsRegionSource}" GroupName="SourceType" />
+                        </StackPanel>
+
+                        <ComboBox ItemsSource="{Binding Displays}"
+                                  SelectedItem="{Binding SelectedDisplay}"
+                                  DisplayMemberPath="DisplayLabel"
+                                  IsEnabled="{Binding CanEditSettings}"
+                                  Visibility="{Binding ShowDisplaySelector, Converter={StaticResource BoolToVisibility}}"
+                                  Padding="8,5"
+                                  Margin="0,0,0,6" />
+
+                        <ComboBox ItemsSource="{Binding Windows}"
+                                  SelectedItem="{Binding SelectedWindow}"
+                                  DisplayMemberPath="Title"
+                                  IsEnabled="{Binding CanEditSettings}"
+                                  Visibility="{Binding ShowWindowSelector, Converter={StaticResource BoolToVisibility}}"
+                                  Padding="8,5"
+                                  Margin="0,0,0,6" />
+
+                        <DockPanel Visibility="{Binding ShowRegionPicker, Converter={StaticResource BoolToVisibility}}" Margin="0,2,0,0">
+                            <Button DockPanel.Dock="Left"
+                                    Content="{DynamicResource Str_SelectRegion}"
+                                    Click="SelectRegion_Click"
+                                    IsEnabled="{Binding CanEditSettings}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,0,10,0" />
+                            <TextBlock Text="{Binding RegionSummaryText}"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="12" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Webcam Overlay -->
+                <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Str_WebcamOverlay}" Style="{StaticResource SectionTitleStyle}" />
+                        <CheckBox Content="{DynamicResource Str_EnableWebcam}"
+                                  IsChecked="{Binding EnableWebcamOverlay}"
+                                  IsEnabled="{Binding CanEditSettings}"
+                                  Margin="0,0,0,8" />
+
+                        <Grid IsEnabled="{Binding CanEditWebcamSettings}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="80" />
+                            </Grid.ColumnDefinitions>
+
+                            <ComboBox Grid.Column="0"
+                                      ItemsSource="{Binding Cameras}"
+                                      SelectedItem="{Binding SelectedCamera}"
+                                      DisplayMemberPath="FriendlyName"
+                                      Padding="6,4"
+                                      Margin="0,0,10,0" />
+
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_Position}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox Grid.Column="2"
+                                      ItemsSource="{Binding AvailableWebcamPositions}"
+                                      SelectedItem="{Binding WebcamPosition}"
+                                      Padding="6,4"
+                                      Margin="0,0,10,0" />
+
+                            <TextBlock Grid.Column="3" Text="{DynamicResource Str_Size}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox Grid.Column="4"
+                                      ItemsSource="{Binding AvailableWebcamWidths}"
+                                      SelectedItem="{Binding WebcamWidthPx}"
+                                      Padding="6,4" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Video & Encoding -->
+                <Border Grid.Row="3" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Str_VideoEncoding}" Style="{StaticResource SectionTitleStyle}" />
+                        <Grid IsEnabled="{Binding CanEditSettings}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Str_Fps}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox Grid.Column="1" ItemsSource="{Binding AvailableFramerates}" SelectedItem="{Binding Framerate}" Padding="6,4" Margin="0,0,12,0" />
+
+                            <TextBlock Grid.Column="2" Text="{DynamicResource Str_Bitrate}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox Grid.Column="3" ItemsSource="{Binding AvailableBitratesKbps}" SelectedItem="{Binding BitrateKbps}" Padding="6,4" Margin="0,0,12,0" />
+
+                            <TextBlock Grid.Column="4" Text="{DynamicResource Str_Codec}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox Grid.Column="5" ItemsSource="{Binding AvailableCodecs}" SelectedItem="{Binding Codec}" Padding="6,4" />
+                        </Grid>
+
+                        <StackPanel Orientation="Horizontal" IsEnabled="{Binding CanEditSettings}" Margin="0,8,0,0">
+                            <CheckBox Content="{DynamicResource Str_HardwareEncoding}" IsChecked="{Binding HardwareEncoding}" Margin="0,0,20,0" />
+                            <CheckBox Content="{DynamicResource Str_ShowCursor}" IsChecked="{Binding ShowCursor}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Audio Sources & VU Meter -->
+                <Border Grid.Row="4" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Str_AudioSources}" Style="{StaticResource SectionTitleStyle}" />
+
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="180" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="46" />
+                            </Grid.ColumnDefinitions>
+                            <CheckBox Grid.Column="0"
+                                      Content="{DynamicResource Str_SystemAudio}"
+                                      IsChecked="{Binding RecordSystemAudio}"
+                                      IsEnabled="{Binding CanEditSettings}" />
+                            <Slider Grid.Column="1"
+                                    Minimum="0"
+                                    Maximum="100"
+                                    TickFrequency="5"
+                                    IsSnapToTickEnabled="True"
+                                    Value="{Binding SystemAudioVolumePercent}"
+                                    IsEnabled="{Binding CanEditSystemAudioVolume}"
+                                    VerticalAlignment="Center"
+                                    Margin="8,0" />
+                            <TextBlock Grid.Column="2"
+                                       Text="{Binding SystemAudioVolumePercent, StringFormat={}{0}%}"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Right"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="12" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="180" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="46" />
+                            </Grid.ColumnDefinitions>
+                            <CheckBox Grid.Column="0"
+                                      Content="{DynamicResource Str_Microphone}"
+                                      IsChecked="{Binding RecordMicrophone}"
+                                      IsEnabled="{Binding CanEditSettings}" />
+                            <Slider Grid.Column="1"
+                                    Minimum="0"
+                                    Maximum="150"
+                                    TickFrequency="5"
+                                    IsSnapToTickEnabled="True"
+                                    Value="{Binding MicrophoneVolumePercent}"
+                                    IsEnabled="{Binding CanEditMicrophoneSettings}"
+                                    VerticalAlignment="Center"
+                                    Margin="8,0" />
+                            <TextBlock Grid.Column="2"
+                                       Text="{Binding MicrophoneVolumePercent, StringFormat={}{0}%}"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Right"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       FontSize="12" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ComboBox Grid.Column="0"
+                                      ItemsSource="{Binding Microphones}"
+                                      SelectedItem="{Binding SelectedMicrophone}"
+                                      DisplayMemberPath="FriendlyName"
+                                      IsEnabled="{Binding CanSelectMicrophone}"
+                                      Padding="8,5"
+                                      Margin="0,0,8,0" />
+                            <Button Grid.Column="1"
+                                    Content="{DynamicResource Str_Refresh}"
+                                    Command="{Binding RefreshAudioDevicesCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="{DynamicResource Str_MicLevel}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,0" />
+                            <ProgressBar Grid.Column="1"
+                                         Minimum="0"
+                                         Maximum="100"
+                                         Height="10"
+                                         Value="{Binding MicrophoneLevelPercent, Mode=OneWay}"
+                                         Foreground="#22C55E"
+                                         Background="{DynamicResource VuTrackBgBrush}"
+                                         BorderThickness="0" />
+                        </Grid>
+
+                        <CheckBox Content="{DynamicResource Str_MonoAudio}"
+                                  IsChecked="{Binding ForceMicrophoneMono}"
+                                  IsEnabled="{Binding CanEditMicrophoneSettings}" />
+                        <TextBlock Text="{DynamicResource Str_AudioTip}"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource MutedTextBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Experience & Output Folder -->
+                <Border Grid.Row="5" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Str_OutputFolder}" Style="{StaticResource SectionTitleStyle}" />
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding OutputFolder, Mode=OneWay}"
+                                     IsReadOnly="True"
+                                     VerticalContentAlignment="Center"
+                                     Padding="8,5"
+                                     Background="{DynamicResource InputReadOnlyBgBrush}"
+                                     Foreground="{DynamicResource PrimaryTextBrush}"
+                                     BorderBrush="{DynamicResource InputBorderBrush}"
+                                     Margin="0,0,8,0" />
+
+                            <Button Grid.Column="1"
+                                    Content="{DynamicResource Str_Browse}"
+                                    Click="BrowseOutputFolder_Click"
+                                    IsEnabled="{Binding CanEditSettings}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,0,6,0" />
+
+                            <Button Grid.Column="2"
+                                    Content="{DynamicResource Str_OpenFolder}"
+                                    Click="OpenOutputFolder_Click"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+                        </Grid>
+
+                        <TextBlock Text="{DynamicResource Str_Experience}" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel Margin="0,0,0,6">
+                            <CheckBox Content="{DynamicResource Str_Countdown}" IsChecked="{Binding EnableCountdown}" IsEnabled="{Binding CanEditSettings}" Margin="0,0,16,4" />
+                            <CheckBox Content="{DynamicResource Str_MinimizeToTray}" IsChecked="{Binding MinimizeToTray}" Margin="0,0,16,4" />
+                            <TextBlock Text="{DynamicResource Str_Theme}" VerticalAlignment="Center" Margin="0,0,6,4" />
+                            <ComboBox ItemsSource="{Binding AvailableThemes}" SelectedItem="{Binding Theme}" Width="82" Padding="5,3" Margin="0,0,12,4" />
+                            <TextBlock Text="{DynamicResource Str_Language}" VerticalAlignment="Center" Margin="0,0,6,4" />
+                            <ComboBox ItemsSource="{Binding AvailableLanguages}" SelectedItem="{Binding Language}" Width="66" Padding="5,3" Margin="0,0,0,4" />
+                        </WrapPanel>
+
+                        <WrapPanel IsEnabled="{Binding CanEditSettings}" Margin="0,2,0,6">
+                            <TextBlock Text="{DynamicResource Str_AutoStopMinutes}" VerticalAlignment="Center" Margin="0,0,6,4" />
+                            <TextBox Text="{Binding AutoStopMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                     Width="46"
+                                     Padding="5,3"
+                                     Margin="0,0,14,4"
+                                     Background="{DynamicResource InputBgBrush}"
+                                     Foreground="{DynamicResource PrimaryTextBrush}"
+                                     BorderBrush="{DynamicResource InputBorderBrush}" />
+
+                            <TextBlock Text="{DynamicResource Str_ScheduleTime}" VerticalAlignment="Center" Margin="0,0,6,4" />
+                            <TextBox Text="{Binding ScheduledStartTimeText, UpdateSourceTrigger=PropertyChanged}"
+                                     Width="56"
+                                     Padding="5,3"
+                                     Margin="0,0,6,4"
+                                     Background="{DynamicResource InputBgBrush}"
+                                     Foreground="{DynamicResource PrimaryTextBrush}"
+                                     BorderBrush="{DynamicResource InputBorderBrush}" />
+
+                            <Button Content="{DynamicResource Str_ScheduleSet}"
+                                    Command="{Binding SetScheduleCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="9,3"
+                                    Margin="0,0,4,4" />
+                            <Button Content="{DynamicResource Str_ScheduleCancel}"
+                                    Command="{Binding CancelScheduleCommand}"
+                                    Visibility="{Binding HasScheduledStart, Converter={StaticResource BoolToVisibility}}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Padding="9,3"
+                                    Margin="0,0,8,4" />
+                            <TextBlock Text="{Binding ScheduleStatusText}"
+                                       VerticalAlignment="Center"
+                                       Foreground="#2563EB"
+                                       FontWeight="SemiBold"
+                                       FontSize="11"
+                                       Margin="0,0,0,4" />
+                        </WrapPanel>
+
+                        <TextBlock Text="{DynamicResource Str_HotkeysHint}"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource MutedTextBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Controls -->
+                <StackPanel Grid.Row="6"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Left"
+                            Margin="0,2,0,10">
+                    <Button Content="{DynamicResource Str_StartRecording}"
+                            Command="{Binding StartRecordingCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="0,0,10,0" />
+
+                    <Button Content="{Binding PauseResumeButtonText}"
+                            Command="{Binding PauseResumeRecordingCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            MinWidth="105"
+                            Margin="0,0,10,0" />
+
+                    <Button Content="{DynamicResource Str_Stop}"
+                            Command="{Binding StopRecordingCommand}"
+                            Style="{StaticResource DangerButtonStyle}"
+                            MinWidth="95"
+                            Margin="0,0,10,0" />
+
+                    <Button Content="{DynamicResource Str_AnnotationTool}"
+                            Click="ToggleAnnotation_Click"
+                            Style="{StaticResource SecondaryButtonStyle}" />
+                </StackPanel>
+
+                <!-- Error / Last Recording / Recent Recordings -->
+                <StackPanel Grid.Row="7">
+                    <Border CornerRadius="6"
+                            Background="{DynamicResource ErrorBgBrush}"
+                            BorderBrush="{DynamicResource ErrorBorderBrush}"
+                            BorderThickness="1"
+                            Padding="10"
+                            Margin="0,0,0,8">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ErrorMessage}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ErrorMessage}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="{Binding ErrorMessage}"
+                                   Foreground="{DynamicResource ErrorFgBrush}"
+                                   TextWrapping="Wrap"
+                                   FontSize="12" />
+                    </Border>
+
+                    <Border CornerRadius="6"
+                            Background="{DynamicResource SuccessBgBrush}"
+                            BorderBrush="{DynamicResource SuccessBorderBrush}"
+                            BorderThickness="1"
+                            Padding="10"
+                            Margin="0,0,0,8">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding LastSavedFilePath}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding LastSavedFilePath}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                <Button Content="{DynamicResource Str_Play}"
+                                        Click="PlayLastRecording_Click"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Margin="0,0,6,0" />
+                                <Button Content="{DynamicResource Str_TrimGif}"
+                                        Click="TrimGifLast_Click"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Margin="0,0,6,0" />
+                                <Button Content="{DynamicResource Str_ShowInFolder}"
+                                        Click="ShowLastInFolder_Click"
+                                        Style="{StaticResource SecondaryButtonStyle}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Str_LastRecording}" FontWeight="SemiBold" Foreground="{DynamicResource SuccessFgBrush}" FontSize="12" />
+                                <TextBlock Text="{Binding LastSavedFilePath}"
+                                           Foreground="{DynamicResource SuccessSubFgBrush}"
+                                           TextWrapping="Wrap"
+                                           FontSize="12" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <Border Margin="0">
+                        <Border.Style>
+                            <Style TargetType="Border" BasedOn="{StaticResource CardBorderStyle}">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding RecentRecordings.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Str_RecentRecordings}" Style="{StaticResource SectionTitleStyle}" />
+                            <ItemsControl ItemsSource="{Binding RecentRecordings}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel Margin="0,0,0,4">
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                                                <Button Content="{DynamicResource Str_Play}"
+                                                        Tag="{Binding}"
+                                                        Click="PlayRecentRecording_Click"
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Padding="8,3"
+                                                        FontSize="11"
+                                                        Margin="0,0,4,0" />
+                                                <Button Content="{DynamicResource Str_TrimGif}"
+                                                        Tag="{Binding}"
+                                                        Click="TrimGifRecent_Click"
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Padding="8,3"
+                                                        FontSize="11"
+                                                        Margin="0,0,4,0" />
+                                                <Button Content="{DynamicResource Str_ShowInFolder}"
+                                                        Tag="{Binding}"
+                                                        Click="ShowRecentInFolder_Click"
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Padding="8,3"
+                                                        FontSize="11" />
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding}"
+                                                       VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>
