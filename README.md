@@ -11,7 +11,7 @@ Windows için sade, açık kaynaklı, **telemetri içermeyen ve her şeyi yereld
 
 ## Hızlı Kurulum (Kullanıcılar İçin)
 
-Hiçbir ek SDK veya .NET kurulumu gerekmez. Aşağıdaki 3 yoldan birini seçebilirsiniz:
+Hiçbir ek SDK veya .NET kurulumu gerekmez. Ayrıntılı adım adım kurulum, SmartScreen ve izin çözümleri için **[KURULUM.md](KURULUM.md)** rehberine bakabilirsiniz. Aşağıdaki 3 yoldan birini seçebilirsiniz:
 
 ### 1. Setup Kurucu (En Kolay — Önerilen)
 1. [Releases sayfasından](https://github.com/emreklkn/kunsvideo/releases/latest) `kunsvideo-*-win-x64-setup.exe` dosyasını indirin.
