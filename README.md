@@ -36,7 +36,7 @@ irm https://raw.githubusercontent.com/emreklkn/kunsvideo/main/scripts/install.ps
 - **Video & Kodlama:** `24 / 30 / 60 FPS`, `4000–16000 kbps`, `H.264` ve `HEVC`, donanım kodlaması (GPU), imleç göster/gizle
 - **Ses ve Netlik:** Sistem sesi (loopback) + mikrofon, ayrı ses seviyesi kaydırıcıları, `192 kbps` AAC, mono çıkış seçeneği ve canlı mikrofon seviye ölçeri
 - **Kullanım Deneyimi:** 3-2-1 geri sayım (`ESC` ile iptal), canlı süre sayacı, sistem tepsisi (tray), Karanlık/Aydınlık tema, TR/EN dil desteği
-- **Gelişmiş Araçlar:** Ekran üzeri çizim aracı (`InkCanvas` overlay), zamanlanmış başlangıç (`SS:dd`) + otomatik durdurma (dk), FFmpeg ile kayıt sonrası MP4 kırpma ve GIF dışa aktarma
+- **Gelişmiş Araçlar:** Zamanlanmış başlangıç (`SS:dd`) + otomatik durdurma (dk), FFmpeg ile kayıt sonrası MP4 kırpma ve GIF dışa aktarma
 - **Tamamen Yerel:** Ayarlar `%AppData%\kunsvideo\settings.json`, günlükler `%AppData%\kunsvideo\logs\` altında saklanır; dış sunuculara veri gönderilmez.
 
 ### Global Kısayollar

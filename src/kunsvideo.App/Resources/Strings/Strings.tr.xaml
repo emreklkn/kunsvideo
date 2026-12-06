@@ -49,6 +49,5 @@
     <sys:String x:Key="Str_ScheduleTime">Planlı Başlangıç (SS:dd):</sys:String>
     <sys:String x:Key="Str_ScheduleSet">Zamanla</sys:String>
     <sys:String x:Key="Str_ScheduleCancel">İptal</sys:String>
-    <sys:String x:Key="Str_AnnotationTool">Çizim Aracı (Overlay)</sys:String>
     <sys:String x:Key="Str_TrimGif">Kırp / GIF</sys:String>
 </ResourceDictionary>

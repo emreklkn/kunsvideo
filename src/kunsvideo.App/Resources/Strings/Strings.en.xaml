@@ -49,6 +49,5 @@
     <sys:String x:Key="Str_ScheduleTime">Scheduled Start (HH:mm):</sys:String>
     <sys:String x:Key="Str_ScheduleSet">Schedule</sys:String>
     <sys:String x:Key="Str_ScheduleCancel">Cancel</sys:String>
-    <sys:String x:Key="Str_AnnotationTool">Draw Overlay</sys:String>
     <sys:String x:Key="Str_TrimGif">Trim / GIF</sys:String>
 </ResourceDictionary>

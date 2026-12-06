@@ -18,7 +18,6 @@ public partial class MainWindow : Window
 {
     private readonly GlobalHotkeyService _hotkeyService = new();
     private readonly IMediaPostProcessor _postProcessor;
-    private AnnotationOverlayWindow? _annotationWindow;
     private System.Drawing.Icon? _generatedTrayIcon;
     private bool _isExplicitExit;
 
@@ -93,9 +92,6 @@ public partial class MainWindow : Window
 
     private void FinalizeActiveRecordingBeforeExit()
     {
-        _annotationWindow?.Close();
-        _annotationWindow = null;
-
         if (DataContext is MainViewModel vm && vm.CanStop && vm.StopRecordingCommand.CanExecute(null))
         {
             vm.StopRecordingCommand.Execute(null);
@@ -196,21 +192,6 @@ public partial class MainWindow : Window
         {
             ShowFileInFolder(path);
         }
-    }
-
-    private void ToggleAnnotation_Click(object sender, RoutedEventArgs e)
-    {
-        if (_annotationWindow is not null)
-        {
-            _annotationWindow.Close();
-            _annotationWindow = null;
-            return;
-        }
-
-        var display = (DataContext as MainViewModel)?.SelectedDisplay;
-        _annotationWindow = new AnnotationOverlayWindow(display);
-        _annotationWindow.Closed += (_, _) => _annotationWindow = null;
-        _annotationWindow.Show();
     }
 
     private void TrimGifLast_Click(object sender, RoutedEventArgs e)

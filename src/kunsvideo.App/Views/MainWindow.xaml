@@ -513,12 +513,7 @@
                     <Button Content="{DynamicResource Str_Stop}"
                             Command="{Binding StopRecordingCommand}"
                             Style="{StaticResource DangerButtonStyle}"
-                            MinWidth="95"
-                            Margin="0,0,10,0" />
-
-                    <Button Content="{DynamicResource Str_AnnotationTool}"
-                            Click="ToggleAnnotation_Click"
-                            Style="{StaticResource SecondaryButtonStyle}" />
+                            MinWidth="95" />
                 </StackPanel>
 
                 <!-- Error / Last Recording / Recent Recordings -->

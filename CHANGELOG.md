@@ -6,7 +6,6 @@ Bu proje [Semantic Versioning (SemVer)](https://semver.org/) kullanır.
 
 ### Eklenenler (Faz 9)
 - **Kayıt Sonrası Video Kırpma & GIF Çıktısı:** FFmpeg tabanlı `FfmpegMediaPostProcessor` ve `PostProcessWindow` ile kaydedilen MP4 dosyalarını süre aralığına göre kırpma ve `palettegen/paletteuse` ile optimize edilmiş GIF üretimi.
-- **Ekran Üzeri Çizim / İşaretleme (Annotation Overlay):** `InkCanvas` tabanlı şeffaf üst katman (`AnnotationOverlayWindow`) ile 4 renk, 3 kalınlık, silgi ve temizle araçları.
 - **Zamanlanmış Kayıt & Otomatik Durdurma:** `SS:dd` formatında planlı başlangıç saati ve dakika bazlı otomatik durdurma süresi.
 
 ## [1.0.0] - 2026-12-06
