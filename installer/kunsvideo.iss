@@ -1,6 +1,6 @@
 #define MyAppName "kunsvideo"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.1.0"
+  #define MyAppVersion "1.1.1"
 #endif
 #define MyAppPublisher "emreklkn"
 #define MyAppURL "https://github.com/emreklkn/kunsvideo"

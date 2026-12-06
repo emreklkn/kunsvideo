@@ -2,6 +2,12 @@
 
 Bu proje [Semantic Versioning (SemVer)](https://semver.org/) kullanır.
 
+## [1.1.1] - 2026-12-06
+
+### Değişiklikler
+- Ekran üzeri çizim aracı kaldırılarak arayüz sadeleştirildi.
+- Ana dizine tek tıkla kurulum yapan `Kurulum.bat` eklendi; `install.ps1` artık Masaüstü kısayolu da oluşturuyor.
+
 ## [1.1.0] - 2026-12-06
 
 ### Eklenenler (Faz 9)

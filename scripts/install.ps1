@@ -47,9 +47,18 @@ $shortcut.Description = "kunsvideo Screen & Webcam Recorder"
 $shortcut.IconLocation = "$exePath,0"
 $shortcut.Save()
 
+$desktopShortcut = Join-Path ([Environment]::GetFolderPath("Desktop")) "kunsvideo.lnk"
+$dShortcut = $wsh.CreateShortcut($desktopShortcut)
+$dShortcut.TargetPath = $exePath
+$dShortcut.WorkingDirectory = $InstallDir
+$dShortcut.Description = "kunsvideo Screen & Webcam Recorder"
+$dShortcut.IconLocation = "$exePath,0"
+$dShortcut.Save()
+
 Write-Host ""
 Write-Host "kunsvideo $($release.tag_name) installed successfully!" -ForegroundColor Green
 Write-Host "  Install folder: $InstallDir"
+Write-Host "  Desktop:        $desktopShortcut"
 Write-Host "  Start Menu:     $shortcutPath"
 Write-Host ""
 Write-Host "Launching kunsvideo..." -ForegroundColor Cyan

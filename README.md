@@ -13,23 +13,26 @@ Windows için sade, açık kaynaklı, **telemetri içermeyen ve her şeyi yereld
 
 Hiçbir ek SDK veya .NET kurulumu gerekmez. Ayrıntılı adım adım kurulum, SmartScreen ve izin çözümleri için **[KURULUM.md](KURULUM.md)** rehberine bakabilirsiniz. Aşağıdaki 3 yoldan birini seçebilirsiniz:
 
-### 1. Setup Kurucu (En Kolay — Önerilen)
-1. [Releases sayfasından](https://github.com/emreklkn/kunsvideo/releases/latest) `kunsvideo-*-win-x64-setup.exe` dosyasını indirin.
-2. Çift tıklayıp **İleri → Kur** adımlarını izleyin (Başlat Menüsü kısayolu otomatik oluşturulur).
+### 1. Setup Kurucu (`setup.exe` — En Kolay / Önerilen)
+1. [Releases sayfasından](https://github.com/emreklkn/kunsvideo/releases/latest) **Assets** altındaki `kunsvideo-*-win-x64-setup.exe` dosyasını indirin.
+2. Çift tıklayıp **İleri → Kur** adımlarını izleyin (Başlat Menüsü ve Masaüstü kısayolu oluşturulur).
 
-### 2. Tek Komutla PowerShell Kurulumu (Yönetici İzni Gerekmez)
-PowerShell'i açıp şu komutu yapıştırın; en güncel sürümü indirip `%LocalAppData%\Programs\kunsvideo` klasörüne kurar ve Başlat Menüsü kısayolunu ekler:
+### 2. Ana Dizindeki `Kurulum.bat` (Depoyu İndirenler İçin)
+Depoyu ZIP veya `git clone` ile indirdiyseniz ana dizindeki **[Kurulum.bat](Kurulum.bat)** dosyasına çift tıklamanız yeterlidir. Otomatik olarak kurulumu yapar, Masaüstü + Başlat Menüsü kısayollarını ekler (bilgisayarda .NET SDK yoksa en güncel sürümü GitHub Releases'tan indirir).
+
+### 3. Tek Komutla PowerShell Kurulumu (Yönetici İzni Gerekmez)
+PowerShell'i açıp şu komutu yapıştırın; en güncel sürümü indirip `%LocalAppData%\Programs\kunsvideo` klasörüne kurar, Masaüstü ve Başlat Menüsü kısayollarını ekler:
 
 ```powershell
 irm https://raw.githubusercontent.com/emreklkn/kunsvideo/main/scripts/install.ps1 | iex
 ```
 
-### 3. Taşınabilir ZIP (Kurulumsuz)
+### 4. Taşınabilir ZIP (Kurulumsuz)
 [Releases sayfasından](https://github.com/emreklkn/kunsvideo/releases/latest) `kunsvideo-*-win-x64-portable.zip` dosyasını indirip klasöre çıkarın ve `kunsvideo.App.exe` dosyasını çalıştırın.
 
 ---
 
-## Özellikler (`v1.1.0`)
+## Özellikler (`v1.1.1`)
 
 - **Çoklu Kaynak Yakalama:** Tüm monitörler arasında seçim, tek pencere kaydı veya sürükleyerek seçilen DPI uyumlu ekran bölgesi
 - **Kamera (Webcam Overlay):** Selfie kamerasını ekran kaydının seçili köşesine ekleme (`240 / 320 / 420 px`)

@@ -13,7 +13,7 @@ $sourceExe = Join-Path $publishDir "kunsvideo.App.exe"
 if (-not (Test-Path $sourceExe)) {
     if (Get-Command dotnet -ErrorAction SilentlyContinue) {
         Write-Host "Hazir paket bulunamadi; derleniyor..." -ForegroundColor Cyan
-        & (Join-Path $PSScriptRoot "publish.ps1") -Version "1.1.0" -Configuration "Release"
+        & (Join-Path $PSScriptRoot "publish.ps1") -Version "1.1.1" -Configuration "Release"
     }
     else {
         Write-Host "Yerel paket ve .NET SDK bulunamadi; GitHub Releases uzerinden indiriliyor..." -ForegroundColor Yellow

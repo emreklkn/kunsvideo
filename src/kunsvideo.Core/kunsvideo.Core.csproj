@@ -6,7 +6,7 @@
     <PlatformTarget>x64</PlatformTarget>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Authors>emreklkn</Authors>
     <Copyright>Copyright (c) 2026 emreklkn</Copyright>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>

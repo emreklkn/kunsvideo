@@ -9,7 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Authors>emreklkn</Authors>
     <Copyright>Copyright (c) 2026 emreklkn</Copyright>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
