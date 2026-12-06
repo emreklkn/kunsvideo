@@ -14,7 +14,9 @@ Bu rehber, **kunsvideo** ekran ve kamera kaydediciyi Windows bilgisayarınıza e
 
 ## Kurulum Yöntemleri
 
-Size en uygun olan 3 yöntemden birini seçin:
+Proje klasörünü indirdiyseniz ana dizindeki **`Kurulum.bat`** dosyasına çift tıklayarak doğrudan kurulum yapabilirsiniz (Masaüstü ve Başlat Menüsü kısayollarını otomatik oluşturur).
+
+Alternatif olarak aşağıdaki 3 yöntemden birini seçebilirsiniz:
 
 ### 1. Yöntem: Setup Kurucu (`.exe` — En Kolay)
 
